@@ -1,0 +1,261 @@
+/* As cores são registradas para poderem mudar aos poucos, do verde ao vinho */
+@property --fundo { syntax: "<color>"; inherits: true; initial-value: #04140d; }
+@property --tinta { syntax: "<color>"; inherits: true; initial-value: #4be08f; }
+@property --clara { syntax: "<color>"; inherits: true; initial-value: #dcffe9; }
+@property --alerta { syntax: "<color>"; inherits: true; initial-value: #ff7a8c; }
+
+:root {
+  --fundo: #04140d;
+  --tinta: #4be08f;
+  --clara: #dcffe9;
+  --alerta: #ff7a8c;
+  --margem: clamp(22px, 6vw, 96px);
+  color-scheme: dark;
+  background: var(--fundo);
+  transition: --fundo .9s, --tinta .9s, --clara .9s;
+}
+
+/* Depois que o "invasor" é descoberto */
+:root.apaixonado {
+  --fundo: #2b0412;
+  --tinta: #ff8fa0;
+  --clara: #ffece6;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  color: var(--clara);
+  font: 26px/1.25 "VT323", Consolas, "Courier New", monospace;
+  font-variant-ligatures: none;
+  overflow-x: clip;
+}
+
+#cena {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+main { position: relative; }
+
+h1, h2, p { margin: 0; font-weight: 400; }
+
+h1, h2, #registro {
+  text-shadow: 0 0 14px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botões e campo: vídeo invertido, como nos terminais antigos */
+button, input {
+  font: inherit;
+  min-height: 50px;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  padding: 6px 22px 8px;
+  background: var(--tinta);
+  color: var(--fundo);
+  cursor: pointer;
+}
+
+button:hover { background: var(--clara); }
+
+button.discreto {
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+}
+
+button.discreto:hover {
+  background: var(--tinta);
+  color: var(--fundo);
+}
+
+button:disabled,
+button:disabled:hover {
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: none;
+  padding-inline: 0;
+  cursor: default;
+}
+
+:focus-visible { outline: 3px solid var(--clara); outline-offset: 4px; }
+#titulo:focus { outline: none; }
+
+/* 1. Abertura */
+#abertura {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--margem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 6vh, 64px);
+}
+
+#chamada {
+  max-width: 18ch;
+  font-size: clamp(46px, min(8.6vw, 13.5vh), 116px);
+  line-height: .88;
+  text-wrap: balance;
+}
+
+#entrada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 18px;
+}
+
+#rotulo-data { flex: 1 0 100%; margin-bottom: -8px; color: var(--tinta); }
+#erro { flex: 1 0 100%; min-height: 1.25em; color: var(--alerta); }
+
+#data {
+  flex: 0 1 300px;
+  min-width: 0;
+  padding: 6px 14px 8px;
+  background: var(--fundo);
+  color: var(--clara);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+  caret-color: var(--tinta);
+  caret-shape: block;
+}
+
+#data::placeholder { color: var(--tinta); opacity: .75; }
+#data[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--alerta); }
+
+/* 2. Invasão */
+#terminal {
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(20px, 5vh, 56px) var(--margem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+#registro {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: var(--tinta);
+}
+
+#registro p { max-width: 62ch; overflow-wrap: anywhere; }
+#registro .comando { color: var(--clara); margin-top: 18px; }
+#registro .comando:first-child { margin-top: 0; }
+#registro .comando::before { content: "> "; color: var(--tinta); }
+
+#registro .item { display: grid; grid-template-columns: 11ch 1fr; gap: 0 2ch; }
+#registro .item span:last-child { color: var(--clara); }
+
+#registro .alerta { color: var(--alerta); margin-top: 18px; }
+
+#registro .achado {
+  margin-top: 18px;
+  color: var(--clara);
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: .95;
+}
+
+.por-vir { opacity: 0; }
+
+.cursor { position: relative; }
+.cursor::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: .08em;
+  width: .42em;
+  height: .8em;
+  background: var(--tinta);
+}
+
+.barra { display: flex; align-items: center; gap: 2ch; max-width: 520px; }
+.barra div { flex: 1; height: 18px; box-shadow: inset 0 0 0 2px var(--tinta); padding: 4px; }
+.barra i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--tinta) 0 8px, transparent 8px 11px);
+}
+.barra span { width: 4ch; text-align: right; color: var(--clara); }
+.barra.travada i { background: repeating-linear-gradient(90deg, var(--alerta) 0 8px, transparent 8px 11px); }
+.barra.travada div { box-shadow: inset 0 0 0 2px var(--alerta); }
+
+/* 3. Declaração */
+#declaracao {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(24px, 5vh, 64px) var(--margem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 72px);
+}
+
+#lugar-do-coracao { order: 2; height: min(74vh, 46vw); }
+
+#titulo {
+  font-size: clamp(64px, min(10.5vw, 21vh), 156px);
+  line-height: .8;
+}
+
+#titulo > span { display: block; overflow-wrap: anywhere; }
+
+/* Nome comprido: diminui em vez de quebrar no meio */
+#titulo-nome.comprido { font-size: .62em; line-height: .95; margin-top: .08em; }
+
+#corpo {
+  margin-top: clamp(22px, 4vh, 40px);
+  max-width: 46ch;
+  transition: opacity .8s;
+}
+
+#corpo.esperando { opacity: 0; visibility: hidden; }
+
+#mensagem p + p { margin-top: .7em; }
+#assinatura { margin-top: .9em; color: var(--tinta); }
+
+#pedido { margin-top: clamp(22px, 4vh, 40px); }
+#pergunta { color: var(--tinta); margin-bottom: 12px; }
+#botoes { display: flex; flex-wrap: wrap; gap: 14px; }
+
+@media (max-width: 760px) {
+  body { font-size: 24px; }
+
+  #entrada { flex-direction: column; align-items: stretch; }
+  #rotulo-data, #data, #erro { flex: none; }
+
+  #registro .item { grid-template-columns: 9ch 1fr; }
+
+  #declaracao {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
+  }
+  #lugar-do-coracao { order: 0; height: min(32vh, 80vw); }
+  #titulo { font-size: clamp(64px, 21vw, 120px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root, #corpo { transition: none; }
+}

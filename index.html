@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensagem trancada</title>
+  <meta name="robots" content="noindex">
+  <meta name="claude:search" content="Página interativa com visual de terminal hacker: chuva de código verde, um campo para digitar uma data e uma mensagem animada que se abre com a data certa. Parecida com um cartão digital com senha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Chuva de código e coração são desenhados aqui -->
+  <canvas id="cena" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. Abertura -->
+    <section id="abertura">
+      <h1 id="chamada">Alguém deixou uma mensagem trancada para você.</h1>
+      <form id="entrada" autocomplete="off">
+        <label id="rotulo-data" for="data">Digite a data que a gente começou a namorar para abrir:</label>
+        <input id="data" type="text" inputmode="numeric" maxlength="30" placeholder="dia/mês" spellcheck="false" aria-describedby="erro">
+        <button type="submit">Abrir mensagem</button>
+        <p id="erro" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 2. Invasão -->
+    <section id="terminal" hidden>
+      <div id="registro" role="log" aria-label="Terminal"></div>
+      <button id="pular" class="discreto" type="button">Pular</button>
+    </section>
+
+    <!-- 3. Declaração -->
+    <section id="declaracao" hidden>
+      <div id="lugar-do-coracao"></div>
+      <div id="carta">
+        <h2 id="titulo" tabindex="-1">
+          <span id="titulo-amor"></span>
+          <span id="titulo-nome"></span>
+        </h2>
+        <div id="corpo">
+          <div id="mensagem"></div>
+          <p id="assinatura" hidden></p>
+          <div id="pedido">
+            <p id="pergunta" role="status">Permitir acesso permanente?</p>
+            <div id="botoes">
+              <button id="permitir" type="button">Permitir</button>
+              <button id="negar" class="discreto" type="button">Negar</button>
+              <button id="repetir" class="discreto" type="button" hidden>Ver de novo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
