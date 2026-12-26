@@ -1,0 +1,273 @@
+:root {
+  --chapa: #d9dce6;
+  --luz: #ffffff;
+  --sombra: #8e94ab;
+  --tinta: #12162b;
+  --titulo: #1a2f8f;
+  --rosa: #c2114c;
+  --rodape: 42px;
+  color-scheme: light;
+  background: #2447c9;
+}
+
+/* Depois que o vírus toma conta */
+:root.infectado { --titulo: #c2114c; background: #de2d5f; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--tinta);
+  font: 24px/1.2 "Jersey 15", "Trebuchet MS", sans-serif;
+  font-synthesis: none;
+}
+
+h1, h2, p { margin: 0; font-weight: 400; }
+
+#papel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+#mesa {
+  position: fixed;
+  inset: 0 0 var(--rodape);
+}
+
+#mesa > section { position: absolute; inset: 0; }
+
+/* Janelas */
+.janela {
+  background: var(--chapa);
+  border: 2px solid;
+  border-color: var(--luz) var(--sombra) var(--sombra) var(--luz);
+  outline: 2px solid var(--tinta);
+  box-shadow: 8px 8px 0 2px rgb(18 22 43 / .35);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 2px 4px 2px 10px;
+  background: var(--titulo);
+  color: #fff;
+}
+
+.barra span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fechar {
+  position: relative;
+  flex: none;
+  width: 28px;
+  min-height: 28px;
+  padding: 0 0 4px;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+/* Área de toque maior que o desenho */
+.fechar::after { content: ""; position: absolute; inset: -9px; }
+
+.miolo { padding: 18px 20px 20px; }
+.linha { display: flex; flex-wrap: wrap; gap: 12px; }
+
+button, input { font: inherit; color: inherit; min-height: 46px; border-radius: 0; }
+
+button {
+  padding: 4px 22px;
+  background: var(--chapa);
+  border: 2px solid;
+  border-color: var(--luz) var(--sombra) var(--sombra) var(--luz);
+  outline: 2px solid var(--tinta);
+  cursor: pointer;
+}
+
+button:hover { background: #eceef5; }
+button:active, button.apertado { border-color: var(--sombra) var(--luz) var(--luz) var(--sombra); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+
+input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 4px 12px;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--sombra) var(--luz) var(--luz) var(--sombra);
+  outline: 2px solid var(--tinta);
+}
+
+input::placeholder { color: #5d6480; opacity: 1; }
+input[aria-invalid="true"] { outline-color: var(--rosa); }
+
+/* 1. Entrada */
+#entrada { display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+#entrada .janela { width: min(520px, 100%); }
+#entrada .miolo { padding: 24px 28px 14px; }
+#entrada h1 { font-size: clamp(72px, 18vw, 112px); line-height: .85; margin-bottom: 18px; }
+#entrada label { display: block; margin-bottom: 12px; }
+#erro { min-height: 1.35em; margin-top: 12px; color: #a80d40; }
+
+/* 2. Área de trabalho */
+#icones { position: absolute; top: 20px; left: 14px; display: grid; gap: 14px; }
+
+.icone {
+  width: 124px;
+  padding: 8px 4px;
+  background: none;
+  border-color: transparent;
+  outline-color: transparent;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgb(18 22 43 / .75);
+  line-height: 1.1;
+}
+
+.icone:hover, .icone.apertado { background: rgb(18 22 43 / .35); border-color: transparent; }
+.icone:focus-visible { outline-color: #fff; }
+.icone .desenho { display: block; height: 52px; margin-bottom: 6px; }
+.desenho svg { height: 100%; width: auto; display: block; margin: 0 auto; }
+
+#janelas .janela {
+  position: absolute;
+  width: min(290px, 78vw);
+}
+
+#janelas .miolo { padding: 14px 16px 16px; }
+#janelas .miolo p { text-wrap: balance; }
+
+#janelas .instalador {
+  width: min(440px, calc(100% - 28px));
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+}
+
+.progresso {
+  height: 28px;
+  margin: 12px 0 16px;
+  padding: 3px;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--sombra) var(--luz) var(--luz) var(--sombra);
+  outline: 2px solid var(--tinta);
+}
+
+.progresso i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 12px, transparent 12px 15px);
+}
+
+/* 3. Final */
+#final {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(16px, 4vw, 56px);
+  overflow-y: auto;
+}
+
+#final.montando { overflow: hidden; pointer-events: none; }
+#final.montando #carta { visibility: hidden; }
+
+#forma {
+  --lado: min(76px, 6.6vw, 13vh);
+  display: grid;
+  grid-template-columns: repeat(7, var(--lado));
+  grid-auto-rows: var(--lado);
+  gap: 5px;
+}
+
+/* Cada pedaço do coração é uma janelinha */
+.peca {
+  display: grid;
+  grid-template-rows: 22% 1fr;
+  background: #fff;
+  color: var(--rosa);
+  outline: 2px solid var(--tinta);
+  box-shadow: 4px 4px 0 1px rgb(18 22 43 / .3);
+  font-size: calc(var(--lado) * .9);
+  line-height: .8;
+  text-align: center;
+}
+
+.peca::before { content: ""; background: var(--rosa); border-bottom: 2px solid var(--tinta); }
+.peca span { align-self: center; }
+.peca svg { width: 58%; margin: auto; display: block; }
+.peca.clara { background: #ffd0da; }
+.peca.cheia { background: #f0386b; color: #fff; }
+.peca.guardada { visibility: hidden; }
+
+#forma.batendo .peca { animation: bater 1.5s calc(var(--d) * 70ms) infinite; }
+
+@keyframes bater {
+  0%, 38%, 100% { transform: none; }
+  10% { transform: scale(1.1); }
+  20% { transform: scale(1); }
+  28% { transform: scale(1.06); }
+}
+
+#carta { width: min(520px, 100%); }
+#carta .miolo { padding: 22px 26px 26px; background: #fff; }
+#titulo { font-size: clamp(52px, 6vw, 84px); line-height: .85; color: var(--rosa); text-wrap: balance; }
+#titulo:focus { outline: none; }
+#texto { margin-top: 16px; }
+#texto p + p { margin-top: .7em; }
+#assinatura { margin-top: .8em; }
+#pergunta { margin: 20px 0 12px; color: var(--rosa); }
+
+/* Rodapé do sistema */
+#rodape {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--rodape);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: var(--chapa);
+  border-top: 2px solid var(--tinta);
+  box-shadow: inset 0 2px 0 var(--luz);
+}
+
+#mao {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 27px;
+  filter: drop-shadow(3px 3px 0 rgb(18 22 43 / .4));
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  body { font-size: 23px; }
+
+  #entrada .miolo { padding: 20px 20px 10px; }
+
+  #final {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
+    padding: 18px 16px 24px;
+  }
+
+  #forma { --lado: min(calc((100vw - 32px - 24px) / 7), 7.4vh); gap: 4px; }
+  #carta .miolo { padding: 16px 18px 20px; }
+  #titulo { font-size: clamp(46px, 14.5vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #forma.batendo .peca { animation: none; }
+}

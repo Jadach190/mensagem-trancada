@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Não abra</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+  <!-- Ao mudar style.css ou script.js, aumente o número depois de "v=" nos dois: assim o navegador não usa a versão antiga -->
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <!-- Papel de parede pontilhado, azul que vira rosa -->
+  <canvas id="papel" aria-hidden="true"></canvas>
+
+  <main id="mesa">
+    <!-- 1. Entrada -->
+    <section id="entrada">
+      <div class="janela">
+        <div class="barra"><span>Entrar</span></div>
+        <form id="formulario" class="miolo" autocomplete="off">
+          <h1>Oi, Isis.</h1>
+          <label for="data">Digite a data que a gente começou a namorar para abrir:</label>
+          <div class="linha">
+            <input id="data" type="text" inputmode="numeric" maxlength="30" placeholder="dia/mês" spellcheck="false" aria-describedby="erro">
+            <button type="submit">Entrar</button>
+          </div>
+          <p id="erro" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Área de trabalho e o vírus -->
+    <section id="area" hidden>
+      <div id="icones">
+        <button id="coracao" class="icone" type="button"><span class="desenho"></span>Meu coração</button>
+        <button id="lixeira" class="icone" type="button"><span class="desenho"></span>Lixeira</button>
+        <button id="arquivo" class="icone" type="button"><span class="desenho"></span>nao-abra.exe</button>
+      </div>
+      <div id="janelas"></div>
+    </section>
+
+    <!-- 3. Coração de janelas e carta -->
+    <section id="final" hidden>
+      <div id="forma" role="img" aria-label="Coração feito de 27 janelas, com as palavras: Isis, eu te amo, meu amor, 27/09"></div>
+      <div id="carta" class="janela">
+        <div class="barra"><span>para-isis.txt</span></div>
+        <div class="miolo">
+          <h2 id="titulo" tabindex="-1">Eu te amo, Isis.</h2>
+          <div id="texto"></div>
+          <p id="assinatura" hidden></p>
+          <p id="pergunta" role="status"></p>
+          <div class="linha">
+            <button class="resposta" type="button">Não</button>
+            <button class="resposta" type="button">Nunca</button>
+            <button id="repetir" type="button" hidden>Ver de novo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape">
+    <span id="dono">Computador de quem te ama</span>
+    <span id="relogio"></span>
+  </div>
+
+  <!-- O mouse que se mexe sozinho -->
+  <svg id="mao" aria-hidden="true" viewBox="0 0 12 19" hidden>
+    <path d="M1 1v14h1v-1h1v-1h1v-1h1v2h1v2h1v2h2v-2H8v-2H7v-2h4v-1h-1v-1H9V9H8V8H7V7H6V6H5V5H4V4H3V3H2V2z" fill="#fff" stroke="#12162b" stroke-width="1"/>
+  </svg>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
