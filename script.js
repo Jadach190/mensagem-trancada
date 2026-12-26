@@ -29,22 +29,7 @@ const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SIGNOS = "01<>{}[]/=+*#$%&?;:ABCDEFHKMNRTXYZ";
 const sorteio = () => SIGNOS[Math.floor(Math.random() * SIGNOS.length)];
 
-let pulando = false;
-let acordar = null;
-
-// Espera que pode ser interrompida pelo botão "Pular"
-function pausa(ms) {
-  if (pulando) return Promise.resolve();
-  return new Promise((pronto) => {
-    const fim = () => {
-      clearTimeout(relogio);
-      acordar = null;
-      pronto();
-    };
-    const relogio = setTimeout(fim, ms);
-    acordar = fim;
-  });
-}
+const pausa = (ms) => new Promise((pronto) => setTimeout(pronto, ms));
 
 function criar(tag, classe, texto) {
   const el = document.createElement(tag);
@@ -60,7 +45,7 @@ async function decifrar(el, texto, duracao) {
   el.replaceChildren(criar("span", "so-leitor", texto), visivel);
 
   const quadros = semMovimento ? 0 : Math.round(duracao / 45);
-  for (let q = 0; q < quadros && !pulando; q++) {
+  for (let q = 0; q < quadros; q++) {
     const certas = Math.floor((q / quadros) * texto.length);
     visivel.textContent = [...texto]
       .map((letra, i) => (i < certas || letra === " " ? letra : sorteio()))
@@ -93,7 +78,7 @@ async function comando(texto) {
   adicionar(p);
 
   await pausa(450);
-  for (let i = 1; i <= texto.length && !pulando && !semMovimento; i++) {
+  for (let i = 1; i <= texto.length && !semMovimento; i++) {
     visto.textContent = texto.slice(0, i);
     porVir.textContent = texto.slice(i);
     await pausa(texto[i - 1] === " " ? 70 : 32);
@@ -418,7 +403,6 @@ async function declarar() {
 }
 
 async function comecar() {
-  pulando = false;
   registro.replaceChildren();
   raiz.classList.remove("apaixonado");
   cena.limpar();
@@ -426,14 +410,11 @@ async function comecar() {
   mostrar("terminal");
 
   const achado = await invadir(nome);
-  pulando = false;
 
   const onde = achado.getBoundingClientRect();
   cena.contagiar(onde.left + 90, onde.top + onde.height / 2);
   raiz.classList.add("apaixonado");
-  $("pular").hidden = true;
   await pausa(semMovimento ? 600 : 1500);
-  $("pular").hidden = false;
 
   await declarar();
 }
@@ -478,16 +459,6 @@ $("data").addEventListener("input", (evento) => {
   campo.value = campo.value
     .replace(/^(\d{2})(\d+)$/, "$1/$2")
     .replace(/^(\d{2}\/\d{2})(\d+)$/, "$1/$2");
-});
-
-function pular() {
-  if ($("terminal").hidden || $("pular").hidden) return;
-  pulando = true;
-  if (acordar) acordar();
-}
-$("pular").addEventListener("click", pular);
-addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") pular();
 });
 
 $("negar").addEventListener("click", () => {
